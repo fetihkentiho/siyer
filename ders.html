@@ -496,6 +496,26 @@ body{color:var(--murekkep)}
 .hub-alt .aktar .mesaj{order:98;flex:0 0 100%}
 .hub-alt .hub-not{order:99}
 .hub-alt .btn,.hub-alt label,.hub-alt .etiket{white-space:nowrap}
+
+/* ===== v12: ana sayfa tek ekrana sığar (kaydırma yok) ===== */
+.hub{height:90vh;height:90dvh;min-height:0;margin:5vh auto;margin:5dvh auto}
+.hub-hero{padding:clamp(8px,2vh,24px) clamp(20px,5vw,64px);gap:clamp(12px,2vw,24px)}
+.hero-ikon{width:clamp(44px,8vh,76px);height:clamp(44px,8vh,76px);font-size:clamp(1.5rem,4vh,2.6rem);border-radius:18px}
+.hub .hub-hero h1{font-size:clamp(1.4rem,4.6vh,2.4rem);margin:0 0 2px}
+.hub .hub-hero .alt{font-size:clamp(.8rem,1.9vh,1rem);line-height:1.4}
+.hub-icerik{min-height:0;padding:clamp(8px,2vh,24px) clamp(18px,5vw,64px) clamp(8px,1.8vh,20px)}
+.hub-arsiv{gap:6px 8px;margin:0 0 clamp(6px,1.6vh,16px)}
+.hub-arsiv .btn.ikincil{padding:clamp(5px,1vh,9px) 16px}
+.adimlar{min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,1.8vh,18px) clamp(10px,1.6vw,20px)}
+.adimlar .adim{min-height:0;padding:clamp(8px,1.8vh,20px) clamp(14px,2vw,24px);gap:clamp(4px,1vh,10px) 14px;border-top-width:5px}
+.adim-ikon{width:clamp(36px,6.5vh,56px);height:clamp(36px,6.5vh,56px);font-size:clamp(1.2rem,3vh,1.8rem);border-radius:14px}
+.adimlar .adim .btn{padding:clamp(6px,1.2vh,11px) 16px;margin-top:0}
+.adimlar .adim-govde strong{font-size:clamp(.95rem,2.2vh,1.2rem)}
+.adimlar .adim-govde span{font-size:clamp(.74rem,1.7vh,.88rem);line-height:1.35}
+.adimlar .adim-no{top:8px;right:10px;width:26px;height:26px;font-size:.78rem}
+.hub-alt{margin-top:clamp(6px,1.6vh,16px);padding-top:clamp(6px,1.2vh,12px);gap:6px 8px}
+.hub-not{margin:2px 0 0;font-size:clamp(.64rem,1.5vh,.74rem);line-height:1.35}
+@media (max-width:760px){.hub{height:96vh;height:96dvh;margin:2vh auto;margin:2dvh auto}.hub-icerik{overflow-y:auto}.adimlar{grid-template-rows:none}}
 </style>
 </head>
 <body>
@@ -575,8 +595,10 @@ body{color:var(--murekkep)}
   </div>
   <div class="kontrol">
     <button class="oyna" id="oynaBtn" aria-label="Oynat / duraklat">▶</button>
+    <button class="sar" id="geri60Btn" aria-label="1 dakika geri sar">⏪ 1 dk</button>
     <button class="sar" id="geriBtn" aria-label="10 saniye geri sar">⏪ 10 sn</button>
     <button class="sar" id="ileriSarBtn" aria-label="10 saniye ileri sar">10 sn ⏩</button>
+    <button class="sar" id="ileri60Btn" aria-label="1 dakika ileri sar">1 dk ⏩</button>
     <div class="cubuk" id="cubuk" aria-hidden="true"><div class="cubuk-dolu" id="dolu"></div></div>
     <div class="sure" id="sure">0:00 / 0:00</div>
     <button class="tamekran" id="tamBtn" aria-label="Tam ekran" title="Tam ekran">⛶</button>
@@ -1905,6 +1927,8 @@ function sar(fark){
 }
 $("geriBtn").addEventListener("click", ()=> sar(-10));
 $("ileriSarBtn").addEventListener("click", ()=> sar(10));
+$("geri60Btn").addEventListener("click", ()=> sar(-60));
+$("ileri60Btn").addEventListener("click", ()=> sar(60));
 document.addEventListener("keydown", e=>{
   if($("kap").hidden || document.querySelector(".sayfa.acik, .modal.acik")) return;
   if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
