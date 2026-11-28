@@ -480,6 +480,41 @@ body{color:var(--murekkep)}
 .soru-resimler.iki{grid-template-columns:1fr 1fr}
 .soru-resimler img{display:block;width:100%;max-height:420px;object-fit:contain;background:#F6F7F8;border:1px solid #DDE1E6;border-radius:10px}
 @media (max-width:600px){.soru-resimler.iki{grid-template-columns:1fr}}
+
+/* ===== v10: bağlantı açıklama kutusu ===== */
+.link-satir .lk-acik{grid-column:1/-1;width:100%;min-height:4.5em;padding:8px 10px;border:2px solid #CBD2D9;border-radius:8px;font:inherit;font-size:.84rem;color:var(--murekkep);resize:vertical;background:#fff}
+.link-satir .lk-acik:focus{outline:none;border-color:var(--yesil)}
+.link-satir{padding-bottom:10px;border-bottom:1px solid #E1E5E9;margin-bottom:6px}
+.link-kart span.acik{display:block;margin-top:5px;font-size:.8rem;line-height:1.45;color:#3C4550;white-space:pre-line;overflow-wrap:anywhere}
+.link-kart{align-items:flex-start}
+.link-aciklama{flex:none;margin:0;padding:10px 16px;font-size:.9rem;line-height:1.55;color:var(--murekkep);background:#F3F8F5;border-bottom:1px solid #DDE1E6;border-left:5px solid var(--yesil);white-space:pre-line;overflow-wrap:anywhere}
+
+/* ===== v11: ana ekran alt düğmeleri tek satır ===== */
+.hub-alt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.hub-alt .aktar{display:contents}
+.hub-alt .aktar .mesaj{order:98;flex:0 0 100%}
+.hub-alt .hub-not{order:99}
+.hub-alt .btn,.hub-alt label,.hub-alt .etiket{white-space:nowrap}
+
+/* ===== v12: ana sayfa tek ekrana sığar (kaydırma yok) ===== */
+.hub{height:90vh;height:90dvh;min-height:0;margin:5vh auto;margin:5dvh auto}
+.hub-hero{padding:clamp(8px,2vh,24px) clamp(20px,5vw,64px);gap:clamp(12px,2vw,24px)}
+.hero-ikon{width:clamp(44px,8vh,76px);height:clamp(44px,8vh,76px);font-size:clamp(1.5rem,4vh,2.6rem);border-radius:18px}
+.hub .hub-hero h1{font-size:clamp(1.4rem,4.6vh,2.4rem);margin:0 0 2px}
+.hub .hub-hero .alt{font-size:clamp(.8rem,1.9vh,1rem);line-height:1.4}
+.hub-icerik{min-height:0;padding:clamp(8px,2vh,24px) clamp(18px,5vw,64px) clamp(8px,1.8vh,20px)}
+.hub-arsiv{gap:6px 8px;margin:0 0 clamp(6px,1.6vh,16px)}
+.hub-arsiv .btn.ikincil{padding:clamp(5px,1vh,9px) 16px}
+.adimlar{min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,1.8vh,18px) clamp(10px,1.6vw,20px)}
+.adimlar .adim{min-height:0;padding:clamp(8px,1.8vh,20px) clamp(14px,2vw,24px);gap:clamp(4px,1vh,10px) 14px;border-top-width:5px}
+.adim-ikon{width:clamp(36px,6.5vh,56px);height:clamp(36px,6.5vh,56px);font-size:clamp(1.2rem,3vh,1.8rem);border-radius:14px}
+.adimlar .adim .btn{padding:clamp(6px,1.2vh,11px) 16px;margin-top:0}
+.adimlar .adim-govde strong{font-size:clamp(.95rem,2.2vh,1.2rem)}
+.adimlar .adim-govde span{font-size:clamp(.74rem,1.7vh,.88rem);line-height:1.35}
+.adimlar .adim-no{top:8px;right:10px;width:26px;height:26px;font-size:.78rem}
+.hub-alt{margin-top:clamp(6px,1.6vh,16px);padding-top:clamp(6px,1.2vh,12px);gap:6px 8px}
+.hub-not{margin:2px 0 0;font-size:clamp(.64rem,1.5vh,.74rem);line-height:1.35}
+@media (max-width:760px){.hub{height:96vh;height:96dvh;margin:2vh auto;margin:2dvh auto}.hub-icerik{overflow-y:auto}.adimlar{grid-template-rows:none}}
 </style>
 </head>
 <body>
@@ -559,8 +594,10 @@ body{color:var(--murekkep)}
   </div>
   <div class="kontrol">
     <button class="oyna" id="oynaBtn" aria-label="Oynat / duraklat">▶</button>
+    <button class="sar" id="geri60Btn" aria-label="1 dakika geri sar">⏪ 1 dk</button>
     <button class="sar" id="geriBtn" aria-label="10 saniye geri sar">⏪ 10 sn</button>
     <button class="sar" id="ileriSarBtn" aria-label="10 saniye ileri sar">10 sn ⏩</button>
+    <button class="sar" id="ileri60Btn" aria-label="1 dakika ileri sar">1 dk ⏩</button>
     <div class="cubuk" id="cubuk" aria-hidden="true"><div class="cubuk-dolu" id="dolu"></div></div>
     <div class="sure" id="sure">0:00 / 0:00</div>
     <button class="tamekran" id="tamBtn" aria-label="Tam ekran" title="Tam ekran">⛶</button>
@@ -658,6 +695,7 @@ body{color:var(--murekkep)}
       <a class="btn ikincil kucuk" id="linkYeniSekme" href="#" target="_blank" rel="noopener noreferrer">Yeni sekmede aç ↗</a>
       <button class="btn kucuk" id="linkKapatBtn">Kapat</button>
     </div>
+    <p class="link-aciklama" id="linkAciklama" hidden=""></p>
     <p class="link-not" id="linkNot"></p>
     <div class="link-cerceve" id="linkCerceve"><div class="link-yukle">Yükleniyor…</div></div>
   </div>
@@ -667,7 +705,7 @@ body{color:var(--murekkep)}
 <div class="modal" id="modLink">
   <div class="kutu" role="dialog" aria-labelledby="modLinkBaslik">
     <h2 id="modLinkBaslik">Bağlantılar (ek kaynaklar)</h2>
-    <p class="ipucu">NotebookLM ya da başka bir web sitesinin bağlantısını yazın. Video bitince öğrenciler bu bağlantıları görür; tıklayınca bağlantı sayfanın içinde açılır.</p>
+    <p class="ipucu">NotebookLM ya da başka bir web sitesinin bağlantısını yazın; her bağlantı için açıklama kutusuna istediğiniz metni girebilirsiniz. Video bitince öğrenciler bu bağlantıları görür; tıklayınca bağlantı sayfanın içinde açılır.</p>
     <div id="linkSatirlar"></div>
     <div class="satir" style="margin-top:8px">
       <button class="btn ikincil kucuk" id="linkEkleBtn">+ Bağlantı ekle</button>
@@ -848,7 +886,7 @@ body{color:var(--murekkep)}
   </div>
 </div>
 
-<script id="gomulu">window.GOMULU_DERS={"video":"https://www.youtube.com/watch?v=XYxO2UYEqD0&list=PL1NMKszIR_pQ8YpoI78e8-Tu5yjk1RRtY","giris":{"baslik":"İSLAMİYETİN DOĞDUĞU ÇEVRENİN DİNİ, SOSYAL VE EKONOMİK YAPISI","altBaslik":"","ogretmen":"MUAMMER BOZER","ders":"7. SINIF PEYGAMBERİMİZİN HAYATI","konu":"İSLAMİYETİN DOĞDUĞU ÇEVRENİN DİNİ, SOSYAL VE EKONOMİK YAPISI","metin":"\u003c!--z-->bu belgesel, Cahiliye Devri'nin karanlığında putperestlik ve adaletsizlikle boğuşan Mekke şehrinin kurtuluş arayışını konu alır. Anlatıda, Hazreti Adem ile temelleri atılan ve Hazreti İbrahim ile İsmail tarafından tamamlanan Kabe'nin tarihi aktarılırken, toplumsal çöküntünün ortasında doğan Hz. Muhammed’in örnek ahlakı, güvenilirliği ve gençlik yıllarındaki üstün vasıfları vurgulanır. Toplumun bozulmuş düzeninden duyduğu rahatsızlıkla Hira Mağarası'na çekilen Hz. Muhammed'e, 610 yılının Ramazan ayında Hz. Cebrail aracılığıyla ilk vahyin gelmesi ve Kur'an-ı Kerim'in ilk emri olan \"oku\" buyruğunun verilmesi çarpıcı bir şekilde ele alınır. Dönemin zorlukları ve Varaka bin Nevfel gibi isimlerin bu büyük müjdeyi sezmesiyle birlikte, yeryüzünü aydınlatacak İslamiyet'in doğuşu ve peygamberlik yolculuğunun başlangıcı gözler önüne serilir."},"gorevler":[],"linkler":[{"ad":"İNFOGRAFİK RESİM","url":"https://notebooklm.link.google/Y5TrA7QDWmKj"},{"ad":"ÖZET VİDEO","url":"https://notebooklm.link.google/JxtxQL2CVwW7"},{"ad":"TEST","url":"https://notebooklm.link.google/wjHJZmJBgszv"},{"ad":"ZİHİN HARİTASI","url":"https://notebooklm.link.google/vfLp4wyZNAWG"}]};window.OGRENCI=true;</script>
+<script id="gomulu">window.GOMULU_DERS={"video":"https://www.youtube.com/watch?v=XYxO2UYEqD0&list=PL1NMKszIR_pQ8YpoI78e8-Tu5yjk1RRtY","giris":{"baslik":"1- İSLAMİYETİN DOĞDUĞU ÇEVRENİN DİNİ, SOSYAL VE EKONOMİK YAPISI","altBaslik":"İSLAMİYETİN DOĞDUĞU ÇEVRENİN DİNİ, SOSYAL VE EKONOMİK YAPISI","ogretmen":"MUAMMER BOZER","ders":"7. SINIF PEYGAMBERİMİZİN HAYATI","konu":"İSLAMİYETİN DOĞDUĞU ÇEVRENİN DİNİ, SOSYAL VE EKONOMİK YAPISI","metin":"\u003c!--z-->\u003cb>\u003cu>A. Vahiy Öncesi Mekke ve Cahiliye Dönemi\u003c/u>\u003c/b>\u003cdiv>•\tCahiliye Dönemi: İslam öncesinde Mekke’de insanların haksızlık yaptığı, güçlülerin zayıfları ezdiği, köle pazarlarının kurulduğu ve kız çocuklarının diri diri toprağa gömüldüğü karanlık bir dönem yaşanıyordu.\u003c/div>\u003cdiv>•\tPutperestlik: İnsanlar Allah’a kulluk etmeyi unutmuş; Kâbe’nin içini ve çevresini 360 putla doldurmuşlardı.\u003c/div>\u003cdiv>•\tKâbe’nin Tarihi: Kâbe’nin ilk taşını Hz. Âdem koymuş, daha sonra Hz. İbrahim ve oğlu Hz. İsmail Kâbe’yi tamamlayarak insanlara doğru yolu gösterecek son bir peygamber gelmesi için Allah’a dua etmişlerdir.\u003c/div>\u003cdiv>\u003cb>\u003cu>B. Hz. Muhammed’in (s.a.v.) Doğumu ve Gençliği\u003c/u>\u003c/b>\u003c/div>\u003cdiv>•\tDoğumu: Peygamberimiz 20 Nisan 571 (12 Rebiülevvel) tarihinde Mekke’de doğdu. Doğumuyla dünyaya huzur ve bereket geldi.\u003c/div>\u003cdiv>•\tYetim ve Öksüz Kalması: Doğmadan önce babası Abdullah’ı kaybetti. Altı yaşında annesi Âmine’yi, ardından dedesi Abdülmuttalib’i kaybetti ve amcası Ebu Talip’in yanında büyüdü.\u003c/div>\u003cdiv>•\tMuhammed’ül-Emin (Güvenilir Muhammed): Yalan söylememesi, kimseyi incitmemesi ve adaletli olması nedeniyle Mekkeliler ona \"Muhammed’ül-Emin\" unvanını verdiler.\u003c/div>\u003cdiv>•\tHacerü'l-Esved Hakemliği: Kâbe tamir edilirken kutsal siyah taşın (Hacerü’l-Esved) yerine konulması konusunda kabileler anlaşamayınca, dürüstlüğüne güvendikleri için Hz. Muhammed’i (s.a.v.) hakem seçtiler.\u003c/div>\u003cdiv>•\tEvliliği: 25 yaşında Mekke’nin en saygın kadınlarından Hz. Hatice ile evlendi.\u003c/div>\u003cdiv>\u003cb>\u003cu>C. Hira Mağarası ve İlk Vahiy (610 Yılı)\u003c/u>\u003c/b>\u003c/div>\u003cdiv>•\tİnziva ve Tefekkür: Peygamberimiz 35 yaşından itibaren toplumdaki kötülüklerden uzaklaşmak için Nur Dağı’ndaki Hira Mağarası’na çekilmeye başladı. Burada halvet (yalnızlık), tefekkür (düşünme) ve Kâbe’yi seyrederek ibadet ederdi.\u003c/div>\u003cdiv>•\tİlk Vahiy: 610 yılı Ramazan ayında Cebrail (a.s.) Hira Mağarası’na gelerek ona \"Oku!\" (İkra) emrini verdi.\u003c/div>\u003cdiv>•\tAlak Suresi: Peygamberimizin \"Ben okuma bilmem\" demesi üzerine Cebrail onu kucaklayıp sıktı ve Alak Suresi’nin ilk 5 ayetini vahyetti. Böylece peygamberlik görevi başladı.\u003c/div>\u003cdiv>•\tHz. Hatice ve Varaka b. Nevfel: Vahiy heyecanıyla eve dönen Peygamberimiz eşi Hz. Hatice’ye \"Beni örtünüz\" dedi. Hz. Hatice onu teselli etti ve durumu tevrat ile incil'i bilen bilge akrabaları Varaka bin Nevfel’e danıştılar. Varaka, gelen meleğin Hz. Musa’ya gelen vahiy meleği olduğunu ve Hz. Muhammed’in beklenen son peygamber olduğunu müjdeledi.\u003c/div>\u003cdiv>\u003cbr>\u003c/div>"},"gorevler":[],"linkler":[{"ad":"İNFOGRAFİK RESİM","url":"https://notebooklm.link.google/Y5TrA7QDWmKj"},{"ad":"ÖZET VİDEO","url":"https://notebooklm.link.google/JxtxQL2CVwW7"},{"ad":"TEST","url":"https://notebooklm.link.google/wjHJZmJBgszv"},{"ad":"ZİHİN HARİTASI","url":"https://notebooklm.link.google/vfLp4wyZNAWG"}]};window.OGRENCI=true;</script>
 <script>
 /* Sayfanın temiz kaynağı (öğrenci dosyası üretirken kullanılır) */
 const KAYNAK = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
@@ -1888,6 +1926,8 @@ function sar(fark){
 }
 $("geriBtn").addEventListener("click", ()=> sar(-10));
 $("ileriSarBtn").addEventListener("click", ()=> sar(10));
+$("geri60Btn").addEventListener("click", ()=> sar(-60));
+$("ileri60Btn").addEventListener("click", ()=> sar(60));
 document.addEventListener("keydown", e=>{
   if($("kap").hidden || document.querySelector(".sayfa.acik, .modal.acik")) return;
   if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
@@ -2499,7 +2539,7 @@ function linkDuzelt(v){
 function linkAlanAdi(url){ try{ return new URL(url).hostname.replace(/^www\./, ""); }catch(_){ return url; } }
 function linkGomuAdresi(url){ const id = ytId(url); return id ? "https://www.youtube.com/embed/" + id : url; }
 
-function linkSatirEkle(ad, url){
+function linkSatirEkle(ad, url, acik){
   const sat = document.createElement("div"); sat.className = "link-satir";
   const a = document.createElement("input"); a.type = "text"; a.className = "lk-ad"; a.maxLength = 80;
   a.placeholder = "Başlık (örn. NotebookLM notum)"; a.value = ad || ""; a.setAttribute("aria-label", "Bağlantı başlığı");
@@ -2507,13 +2547,15 @@ function linkSatirEkle(ad, url){
   u.placeholder = "https://notebooklm.link.google/..."; u.value = url || ""; u.setAttribute("aria-label", "Bağlantı adresi");
   const sil = btn("✕", "btn tehlike kucuk", ()=> sat.remove());
   sil.setAttribute("aria-label", "Bu satırı sil");
-  sat.append(a, u, sil); $("linkSatirlar").append(sat);
+  const t = document.createElement("textarea"); t.className = "lk-acik"; t.maxLength = 600; t.rows = 3;
+  t.placeholder = "Açıklama (isteğe bağlı): öğrenci bu kaynakta ne bulacak, neye dikkat etmeli?"; t.value = acik || ""; t.setAttribute("aria-label", "Bağlantı açıklaması");
+  sat.append(a, u, sil, t); $("linkSatirlar").append(sat);
   return sat;
 }
 $("linkAcBtn").addEventListener("click", ()=>{
   $("linkSatirlar").innerHTML = "";
   const l = ders.linkler || [];
-  (l.length ? l : [{}, {}, {}]).forEach(x=> linkSatirEkle(x.ad, x.url));
+  (l.length ? l : [{}, {}, {}]).forEach(x=> linkSatirEkle(x.ad, x.url, x.acik));
   mesajYaz($("linkMesaj"), "");
   modalAc("modLink");
 });
@@ -2526,13 +2568,14 @@ $("linkKaydetBtn").addEventListener("click", ()=>{
   const yeni = [];
   for(const sat of [...$("linkSatirlar").children]){
     const ad = sat.querySelector(".lk-ad").value.trim(), ham = sat.querySelector(".lk-url").value.trim();
-    if(!ad && !ham) continue;
+    const acik = sat.querySelector(".lk-acik").value.trim();
+    if(!ad && !ham && !acik) continue;
     const url = linkDuzelt(ham);
     if(!url){
       mesajYaz($("linkMesaj"), ham ? "“" + ham + "” geçerli bir web adresi değil. Adres http:// veya https:// ile başlamalı." : "Başlığını yazdığınız satırın bağlantı adresi boş.", "kotu");
       sat.querySelector(".lk-url").focus(); return;
     }
-    yeni.push({ ad: ad || linkAlanAdi(url), url });
+    yeni.push({ ad: ad || linkAlanAdi(url), url, acik });
   }
   ders.linkler = yeni; kaydetDers(); modalKapat("modLink"); hubGuncelle();
   hubBildir(yeni.length ? yeni.length + " bağlantı kaydedildi." : "Bağlantı listesi boşaltıldı.", "iyi");
@@ -2541,7 +2584,7 @@ $("linkKaydetBtn").addEventListener("click", ()=>{
 /* Bitiş sayfasındaki bağlantı kartları */
 function linkleriCiz(){
   const kap = $("linkListe"); kap.innerHTML = "";
-  const liste = (ders.linkler || []).map(l=> ({ ad: l.ad, url: linkDuzelt(l.url) })).filter(l=> l.url);
+  const liste = (ders.linkler || []).map(l=> ({ ad: l.ad, url: linkDuzelt(l.url), acik: String(l.acik || "").trim() })).filter(l=> l.url);
   $("linkBolum").hidden = !liste.length;
   liste.forEach(l=>{
     const b = document.createElement("button"); b.type = "button"; b.className = "link-kart";
@@ -2549,7 +2592,9 @@ function linkleriCiz(){
     const g = document.createElement("div");
     const t = document.createElement("b"); t.textContent = l.ad || linkAlanAdi(l.url);
     const a = document.createElement("span"); a.className = "alan"; a.textContent = linkAlanAdi(l.url);
-    g.append(t, a); b.append(ik, g);
+    g.append(t, a);
+    if(l.acik){ const ac = document.createElement("span"); ac.className = "acik"; ac.textContent = l.acik; g.append(ac); }
+    b.append(ik, g);
     b.addEventListener("click", ()=> linkAc(l));
     kap.append(b);
   });
@@ -2558,6 +2603,7 @@ function linkleriCiz(){
 function linkAc(l){
   $("linkBaslik").textContent = l.ad || linkAlanAdi(l.url);
   $("linkYeniSekme").href = l.url;
+  const lac = $("linkAciklama"); lac.textContent = l.acik || ""; lac.hidden = !l.acik;
   const alan = linkAlanAdi(l.url);
   $("linkNot").textContent = /notebooklm/i.test(alan)
     ? "NotebookLM, sayfa içinde açılmaya izin vermeyebilir. Boş ya da “bağlantı reddedildi” görürseniz sağ üstteki “Yeni sekmede aç” düğmesini kullanın."
