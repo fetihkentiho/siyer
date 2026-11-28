@@ -209,6 +209,7 @@ body{background-image:var(--desen)}
 [data-tur="uzun"],[data-t="uzun"]{--tc:#7A4EAB}
 [data-tur="sirala"],[data-t="sirala"]{--tc:#C25B14}
 [data-tur="izgara"],[data-t="izgara"]{--tc:#B5446E}
+[data-tur="ygrid"],[data-t="ygrid"]{--tc:#1E8C8C}
 .tur-btn{border-color:var(--tc)!important;color:var(--tc)!important}
 .tur-btn:hover{background:var(--nane)!important}
 .soru-kart{border-left:6px solid var(--tc,var(--yesil))}
@@ -218,7 +219,7 @@ body{background-image:var(--desen)}
 /* Öğrenci soru kartları */
 .soru{border-left-color:var(--tc,var(--yesil));border-radius:9.6px;box-shadow:0 3px 10px rgba(20,40,31,.07)}
 .soru-tur{display:inline-flex;align-items:center;gap:4.8px;margin:0 0 6.4px;padding:2.4px 9.6px;border:1.5px solid var(--tc,var(--yesil));border-radius:799.2px;color:var(--tc,var(--yesil));background:#fff;font-size:0.704rem;font-weight:700}
-.soru[data-tur="uzun"],.soru[data-tur="izgara"]{grid-column:1/-1}
+.soru[data-tur="uzun"],.soru[data-tur="izgara"],.soru[data-tur="ygrid"]{grid-column:1/-1}
 .soru-metin{margin:0 0 8px;font-size:1rem}
 .soru-metin div,.cumle-satir div{margin:0}
 .sik:hover:not(.dogru){transform:translateY(-0.8px);box-shadow:0 3px 8px rgba(0,0,0,.1)}
@@ -532,6 +533,24 @@ body{color:var(--murekkep)}
 .cevap-karsi .ck-dogru{background:#EAF5EE;border:1px solid #B5D8C3;border-left:5px solid #2E7D5B}
 .cevap-karsi .ck-metin{margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:600px){.cevap-karsi{grid-template-columns:1fr}}
+
+/* ===== v15: yapılandırılmış grid ===== */
+.yg-ed{display:flex;flex-direction:column;gap:6px}
+.yg-ed-satir{display:grid;grid-template-columns:78px minmax(0,2fr) minmax(0,1fr) auto;gap:8px;align-items:start}
+.yg-ed-satir textarea,.yg-ed-satir input{margin-top:0!important;min-height:0!important}
+.yg-ed-bas{font-size:.72rem;font-weight:700;color:#5B6570;margin-top:8px}
+.yg-no{padding-top:8px;font-size:.74rem;font-weight:700;color:#1E8C8C}
+.yg-liste{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.yg-satir{display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,14vw,150px);gap:10px;align-items:center;padding:8px 10px;background:#fff;border:1px solid #CBD2D9;border-left:5px solid #1E8C8C;border-radius:8px}
+.yg-soru{font-size:.95rem;line-height:1.45;overflow-wrap:anywhere}
+.yg-kutu{width:100%;padding:8px;border:2px solid #1E8C8C;border-radius:8px;font:inherit;font-weight:700;text-align:center;background:#F4FBFB;color:#262B31}
+.yg-satir.dogru{background:#EAF5EE;border-color:#2E7D5B}
+.yg-satir.dogru .yg-kutu{border-color:#2E7D5B;background:#fff}
+.yg-satir.yanlis{background:#FBECEA;border-color:#B3402F}
+.yg-havuz-baslik{margin:12px 0 4px;font-weight:700;color:#1E8C8C}
+.yg-havuz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.yg-oge{padding:8px 10px;background:#fff;border:1px solid #9FD0D0;border-radius:8px;font-size:.9rem;overflow-wrap:anywhere}
+@media (max-width:760px){.yg-havuz{grid-template-columns:repeat(2,minmax(0,1fr))}.yg-ed-satir{grid-template-columns:1fr}.yg-satir{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1297,8 +1316,8 @@ function btn(metin, cls, fn){ const b = document.createElement("button"); b.clas
 
 /* ---- Görev formu ve soru kartları ---- */
 let duzenlenenId = null, kartSayac = 0;
-const TUR_AD = { bosluk:"Boşluk doldurma", test:"Çoktan seçmeli test", dy:"Doğru / Yanlış", kisa:"Kısa cevap", uzun:"Uzun cevap", sirala:"Sıralama", izgara:"Izgara (tablo)" };
-const TUR_IKON = { bosluk:"🧩", test:"🔘", dy:"⚖️", kisa:"✏️", uzun:"📝", sirala:"🔢", izgara:"🗂️" };
+const TUR_AD = { bosluk:"Boşluk doldurma", test:"Çoktan seçmeli test", dy:"Doğru / Yanlış", kisa:"Kısa cevap", uzun:"Uzun cevap", sirala:"Sıralama", izgara:"Izgara (tablo)", ygrid:"Yapılandırılmış grid" };
+const TUR_IKON = { bosluk:"🧩", test:"🔘", dy:"⚖️", kisa:"✏️", uzun:"📝", sirala:"🔢", izgara:"🗂️", ygrid:"🧮" };
 
 function formuAc(g){
   duzenlenenId = g ? g.id : null;
@@ -1477,6 +1496,37 @@ function kartEkle(tur, v){
       const maddeler = [...liste.querySelectorAll("input")].map(x=>x.value.trim()).filter(Boolean);
       if(maddeler.length < 2) throw "Sıralama sorusunda en az iki madde yazın.";
       return { t:"sirala", soru: m.html(), maddeler };
+    };
+  }
+  else if(tur === "ygrid"){
+    const m = zenginAlani("Yönerge (isteğe bağlı)", v.soru, "Örn: Soruların cevaplarını kelime havuzundan bulup kutucuğa numarasını yazın.", 2);
+    const bas = document.createElement("div"); bas.className = "yg-ed-satir yg-ed-bas";
+    ["", "Soru", "Cevap (kelime havuzuna girer)", ""].forEach(t=>{ const x = document.createElement("span"); x.textContent = t; bas.append(x); });
+    const liste = document.createElement("div"); liste.className = "yg-ed";
+    const numaralari = ()=> [...liste.children].forEach((sat,i)=>{ sat.querySelector(".yg-no").textContent = "Kutucuk " + (i+1); });
+    const satirEkle = (so, ce)=>{
+      const sat = document.createElement("div"); sat.className = "yg-ed-satir";
+      const no = document.createElement("span"); no.className = "yg-no";
+      const sa = document.createElement("textarea"); sa.className = "yg-s"; sa.rows = 2; sa.value = so || ""; sa.placeholder = "Soru metni";
+      const ci = document.createElement("input"); ci.type = "text"; ci.className = "yg-c"; ci.value = ce || ""; ci.placeholder = "Bu sorunun cevabı";
+      const sil = btn("✕", "btn tehlike kucuk", ()=>{ if(liste.children.length > 2){ sat.remove(); numaralari(); } });
+      sil.setAttribute("aria-label", "Satırı sil");
+      sat.append(no, sa, ci, sil); liste.append(sat); numaralari();
+    };
+    (v.satirlar && v.satirlar.length ? v.satirlar : Array.from({length:10}, ()=>({s:"", c:""}))).forEach(x=> satirEkle(x.s, x.c));
+    const ekle = btn("+ Satır ekle", "btn ikincil kucuk", ()=>{ if(liste.children.length < 20) satirEkle("", ""); });
+    ekle.style.marginTop = "6px";
+    kart.append(m.l, ipucuYap("Her satıra bir soru ve cevabı yazın (varsayılan 10 satır, en fazla 20). Cevaplar öğrenciye numaralı, karışık bir kelime havuzu olarak gösterilir; öğrenci her sorunun cevabının numarasını kutucuğa yazar."), bas, liste, ekle);
+    kart._oku = ()=>{
+      const satirlar = [];
+      for(const sat of liste.children){
+        const so = sat.querySelector(".yg-s").value.trim(), ce = sat.querySelector(".yg-c").value.trim();
+        if(!so && !ce) continue;
+        if(!so || !ce) throw "Yapılandırılmış gridde her satırın hem sorusu hem cevabı yazılmalı.";
+        satirlar.push({ s: so, c: ce });
+      }
+      if(satirlar.length < 2) throw "Yapılandırılmış gridde en az iki satır yazın.";
+      return { t:"ygrid", soru: m.html(), satirlar };
     };
   }
   else if(tur === "izgara"){
@@ -1701,6 +1751,28 @@ function belgeHtml(cevapli, word, ogr){
         }
         const ornek = ornekVar ? zengin(q.ornek) : "<i>Açık uçlu soru (en az 25 kelime)</i>";
         anahtar += "<div><b>" + n + ".</b> " + ornek + "</div>";
+      }else if(q.t === "ygrid"){
+        const sira = ygSira(q), dn = q.satirlar.map((_,r)=> sira.indexOf(r) + 1);
+        let t = '<table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;width:100%;margin:4pt 0 6pt"><tr><th align="left">Soru</th><th style="width:80pt">Kutucuk</th></tr>';
+        q.satirlar.forEach((sr, r)=>{
+          let ic = "&nbsp;";
+          if(par){
+            const yy = yl.filter(x=> x.p === r).map(x=> esc(x.t));
+            ic = (yy.length ? kk(yy.join(", ")) + " → " : "") + mm(esc(par[r] || ""));
+          }else if(cevapli){ ic = mm(dn[r]); }
+          t += "<tr><td>" + (r + 1) + ". " + esc(sr.s) + '</td><td align="center">' + ic + "</td></tr>";
+        });
+        t += "</table>";
+        let h = '<table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;width:100%;margin:2pt 0 8pt"><tr>';
+        const tam = Math.ceil(sira.length / 5) * 5;
+        for(let j = 0; j < tam; j++){
+          if(j && j % 5 === 0) h += "</tr><tr>";
+          h += '<td style="width:20%">' + (j < sira.length ? "<b>" + (j + 1) + ".</b> " + esc(q.satirlar[sira[j]].c) : "&nbsp;") + "</td>";
+        }
+        h += "</tr></table>";
+        const yon = duzMetin(q.soru || "").trim() ? soruBas(n, q.soru) : '<div class="soru"><b>' + n + ".</b> Cevapları kelime havuzundan bulup kutucuğa numarasını yazın.</div>";
+        govde += yon + t + '<p class="not" style="margin-left:0"><b>Kelime havuzu:</b></p>' + h;
+        anahtar += "<p><b>" + n + ".</b> " + q.satirlar.map((sr, r)=> (r + 1) + " → " + dn[r] + ") " + esc(sr.c)).join("<br>") + "</p>";
       }else if(q.t === "sirala"){
         const d = q.maddeler.slice(); const kar = d.length > 1 ? d.slice(1).concat(d[0]) : d;
         govde += soruBas(n, q.soru) + '<p class="not">(Maddelerin başındaki parantezlere doğru sıra numarasını yazın.)</p>';
@@ -2030,11 +2102,13 @@ function gorevAc(g, onizlemeMi){
     else if(q.t === "uzun") kutular.push(uzunCiz(q,i));
     else if(q.t === "sirala") kutular.push(siralaCiz(q,i));
     else if(q.t === "izgara") kutular.push(izgaraCiz(q,i));
+    else if(q.t === "ygrid") kutular.push(ygridCiz(q,i));
   });
   const bosluklu = g.sorular.some(q=>q.t==="bosluk");
   havuz.hidden = !bosluklu;
   const ipuclari = [];
   if(bosluklu) ipuclari.push("Alttaki kelimeleri basılı tutup boşluklara sürükleyin (dokunarak da yerleştirebilirsiniz: önce kelimeye, sonra boşluğa).");
+  if(g.sorular.some(q=>q.t==="ygrid")) ipuclari.push("Yapılandırılmış grid sorularında cevabı kelime havuzundan bulup, numarasını ilgili kutucuğa yazın.");
   if(g.sorular.some(q=>q.t==="sirala")) ipuclari.push("Sıralama sorularında maddeleri ⠿ simgesinden sürükleyin ya da ▲ ▼ düğmelerini kullanın.");
   if(!ipuclari.length) ipuclari.push("Soruları cevaplayıp Kontrol et düğmesine basın.");
   $("yonerge").textContent = ipuclari.join(" ");
@@ -2326,6 +2400,64 @@ function izgaraCiz(q, i){
   };
 }
 
+/* Yapılandırılmış grid: sorular + numaralı karışık kelime havuzu; öğrenci kutucuğa cevabın numarasını yazar */
+function ygSira(q){
+  const n = q.satirlar.length;
+  let h = 2166136261;
+  const t = q.satirlar.map(x=> x.s + "\u0001" + x.c).join("|");
+  for(let k = 0; k < t.length; k++){ h ^= t.charCodeAt(k); h = Math.imul(h, 16777619) >>> 0; }
+  const rnd = ()=>{ h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; };
+  const a = Array.from({length:n}, (_,k)=>k);
+  for(let k = n - 1; k > 0; k--){ const j = Math.floor(rnd() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; }
+  for(let tur = 0; tur < 6 && n > 1 && a.some((x,k)=> x === k); tur++){
+    for(let k = 0; k < n; k++) if(a[k] === k){ const j = (k + 1) % n; [a[k], a[j]] = [a[j], a[k]]; }
+  }
+  if(n > 1 && a.some((x,k)=> x === k)) return a.map((_,k)=> (k + 1) % n);
+  return a;
+}
+function ygridCiz(q, i){
+  const kart = kartOlustur("ygrid");
+  if(duzMetin(q.soru || "").trim()) kart.append(soruMetni(q.soru));
+  const n = q.satirlar.length, sira = ygSira(q);
+  const dogruNo = q.satirlar.map((_,r)=> sira.indexOf(r) + 1);
+  const liste = document.createElement("div"); liste.className = "yg-liste";
+  const satirlar = [];
+  q.satirlar.forEach((sr, r)=>{
+    const sat = document.createElement("div"); sat.className = "yg-satir";
+    const so = document.createElement("div"); so.className = "yg-soru"; so.textContent = (r + 1) + ". " + sr.s;
+    const inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "numeric"; inp.maxLength = 2; inp.className = "yg-kutu";
+    inp.placeholder = "Kutucuk " + (r + 1); inp.setAttribute("aria-label", (r + 1) + ". sorunun cevap numarası");
+    sat.append(so, inp); liste.append(sat); satirlar.push({ sat, inp, kilit:false });
+  });
+  const hb = document.createElement("div"); hb.className = "yg-havuz-baslik"; hb.textContent = "Kelime havuzu";
+  const havuz = document.createElement("div"); havuz.className = "yg-havuz";
+  sira.forEach((r, j)=>{
+    const o = document.createElement("div"); o.className = "yg-oge";
+    const b = document.createElement("b"); b.textContent = (j + 1) + ".";
+    o.append(b, document.createTextNode(" " + q.satirlar[r].c)); havuz.append(o);
+  });
+  kart.append(liste, hb, havuz); sorularEl.append(kart);
+  return {
+    birim: n,
+    kontrol(){
+      let dogru = 0, yanlis = 0, eksik = 0;
+      satirlar.forEach((s, r)=>{
+        if(s.kilit){ dogru++; return; }
+        const v = s.inp.value.trim();
+        if(!v){ eksik++; titret(s.sat); return; }
+        if(Number(v) === dogruNo[r]){
+          s.kilit = true; s.inp.readOnly = true; s.sat.classList.add("dogru"); dogru++;
+        }else{
+          hataEkle(i + "-" + r); yanlis++; s.sat.classList.add("yanlis");
+          setTimeout(()=>{ s.sat.classList.remove("yanlis"); s.inp.value = ""; }, 900);
+        }
+      });
+      if(dogru === n) kart.classList.add("kilitli");
+      return {dogru, yanlis, eksik};
+    }
+  };
+}
+
 /* Sürükle-bırak (fare ve dokunmatik) */
 function surukle(c){
   let bas = null, hayalet = null;
@@ -2417,6 +2549,7 @@ function parcalariAl(g){
       }
       if(q.t === "kisa"){ const x = k.querySelector("input.kisa-input"); return [x ? x.value.trim() : ""]; }
       if(q.t === "uzun"){ const x = k.querySelector("textarea"); return [x ? x.value.trim() : ""]; }
+      if(q.t === "ygrid") return [...k.querySelectorAll("input.yg-kutu")].map(x=> x.value.trim());
       if(q.t === "sirala") return [[...k.querySelectorAll(".sira-yazi")].map(e=> e.textContent).join("\u0001")];
       if(q.t === "izgara") return [...k.querySelectorAll("tbody tr")].map((tr,r)=>{
         const j = [...tr.querySelectorAll("input[type=radio]")].findIndex(x=>x.checked);
