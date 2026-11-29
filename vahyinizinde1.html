@@ -208,6 +208,7 @@ body{background-image:var(--desen)}
 [data-tur="uzun"],[data-t="uzun"]{--tc:#7A4EAB}
 [data-tur="sirala"],[data-t="sirala"]{--tc:#C25B14}
 [data-tur="izgara"],[data-t="izgara"]{--tc:#B5446E}
+[data-tur="ygrid"],[data-t="ygrid"]{--tc:#1E8C8C}
 .tur-btn{border-color:var(--tc)!important;color:var(--tc)!important}
 .tur-btn:hover{background:var(--nane)!important}
 .soru-kart{border-left:6px solid var(--tc,var(--yesil))}
@@ -217,7 +218,7 @@ body{background-image:var(--desen)}
 /* Öğrenci soru kartları */
 .soru{border-left-color:var(--tc,var(--yesil));border-radius:9.6px;box-shadow:0 3px 10px rgba(20,40,31,.07)}
 .soru-tur{display:inline-flex;align-items:center;gap:4.8px;margin:0 0 6.4px;padding:2.4px 9.6px;border:1.5px solid var(--tc,var(--yesil));border-radius:799.2px;color:var(--tc,var(--yesil));background:#fff;font-size:0.704rem;font-weight:700}
-.soru[data-tur="uzun"],.soru[data-tur="izgara"]{grid-column:1/-1}
+.soru[data-tur="uzun"],.soru[data-tur="izgara"],.soru[data-tur="ygrid"]{grid-column:1/-1}
 .soru-metin{margin:0 0 8px;font-size:1rem}
 .soru-metin div,.cumle-satir div{margin:0}
 .sik:hover:not(.dogru){transform:translateY(-0.8px);box-shadow:0 3px 8px rgba(0,0,0,.1)}
@@ -531,6 +532,24 @@ body{color:var(--murekkep)}
 .cevap-karsi .ck-dogru{background:#EAF5EE;border:1px solid #B5D8C3;border-left:5px solid #2E7D5B}
 .cevap-karsi .ck-metin{margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:600px){.cevap-karsi{grid-template-columns:1fr}}
+
+/* ===== v15: yapılandırılmış grid ===== */
+.yg-ed{display:flex;flex-direction:column;gap:6px}
+.yg-ed-satir{display:grid;grid-template-columns:78px minmax(0,2fr) minmax(0,1fr) auto;gap:8px;align-items:start}
+.yg-ed-satir textarea,.yg-ed-satir input{margin-top:0!important;min-height:0!important}
+.yg-ed-bas{font-size:.72rem;font-weight:700;color:#5B6570;margin-top:8px}
+.yg-no{padding-top:8px;font-size:.74rem;font-weight:700;color:#1E8C8C}
+.yg-liste{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.yg-satir{display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,14vw,150px);gap:10px;align-items:center;padding:8px 10px;background:#fff;border:1px solid #CBD2D9;border-left:5px solid #1E8C8C;border-radius:8px}
+.yg-soru{font-size:.95rem;line-height:1.45;overflow-wrap:anywhere}
+.yg-kutu{width:100%;padding:8px;border:2px solid #1E8C8C;border-radius:8px;font:inherit;font-weight:700;text-align:center;background:#F4FBFB;color:#262B31}
+.yg-satir.dogru{background:#EAF5EE;border-color:#2E7D5B}
+.yg-satir.dogru .yg-kutu{border-color:#2E7D5B;background:#fff}
+.yg-satir.yanlis{background:#FBECEA;border-color:#B3402F}
+.yg-havuz-baslik{margin:12px 0 4px;font-weight:700;color:#1E8C8C}
+.yg-havuz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.yg-oge{padding:8px 10px;background:#fff;border:1px solid #9FD0D0;border-radius:8px;font-size:.9rem;overflow-wrap:anywhere}
+@media (max-width:760px){.yg-havuz{grid-template-columns:repeat(2,minmax(0,1fr))}.yg-ed-satir{grid-template-columns:1fr}.yg-satir{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -902,7 +921,7 @@ body{color:var(--murekkep)}
   </div>
 </div>
 
-<script id="gomulu">window.GOMULU_DERS={"video":"https://www.youtube.com/watch?v=XYxO2UYEqD0&list=PL1NMKszIR_pQ8YpoI78e8-Tu5yjk1RRtY","giris":{"baslik":"İSLAMİYETİN DOĞDUĞU ÇEVRENİN DİNİ, SOSYAL VE EKONOMİK YAPISI","altBaslik":"","ogretmen":"MUAMMER BOZER","ders":"7. SINIF PEYGAMBERİMİZİN HAYATI","konu":"İSLAMİYETİN DOĞDUĞU ÇEVRENİN DİNİ, SOSYAL VE EKONOMİK YAPISI","metin":"\u003c!--z-->\u003cspan style=\"color:rgb(179, 64, 47)\">\u003cb>\u003cu>1. Bölüm: Ortaokul Defter Özeti (Sade ve Maddeli)\u003c/u>\u003c/b>\u003c/span>\u003cdiv>\u003cb>\u003cu>A. Vahiy Öncesi Mekke ve Cahiliye Dönemi\u003c/u>\u003c/b>\u003c/div>\u003cdiv>•\tCahiliye Dönemi: İslam öncesinde Mekke’de insanların haksızlık yaptığı, güçlülerin zayıfları ezdiği, köle pazarlarının kurulduğu ve kız çocuklarının diri diri toprağa gömüldüğü karanlık bir dönem yaşanıyordu.\u003c/div>\u003cdiv>•\tPutperestlik: İnsanlar Allah’a kulluk etmeyi unutmuş; Kâbe’nin içini ve çevresini 360 putla doldurmuşlardı.\u003c/div>\u003cdiv>•\tKâbe’nin Tarihi: Kâbe’nin ilk taşını Hz. Âdem koymuş, daha sonra Hz. İbrahim ve oğlu Hz. İsmail Kâbe’yi tamamlayarak insanlara doğru yolu gösterecek son bir peygamber gelmesi için Allah’a dua etmişlerdir.\u003c/div>\u003cdiv>\u003cb>\u003cu>B. Hz. Muhammed’in (s.a.v.) Doğumu ve Gençliği\u003c/u>\u003c/b>\u003c/div>\u003cdiv>•\tDoğumu: Peygamberimiz 20 Nisan 571 (12 Rebiülevvel) tarihinde Mekke’de doğdu. Doğumuyla dünyaya huzur ve bereket geldi.\u003c/div>\u003cdiv>•\tYetim ve Öksüz Kalması: Doğmadan önce babası Abdullah’ı kaybetti. Altı yaşında annesi Âmine’yi, ardından dedesi Abdülmuttalib’i kaybetti ve amcası Ebu Talip’in yanında büyüdü.\u003c/div>\u003cdiv>•\tMuhammed’ül-Emin (Güvenilir Muhammed): Yalan söylememesi, kimseyi incitmemesi ve adaletli olması nedeniyle Mekkeliler ona \"Muhammed’ül-Emin\" unvanını verdiler.\u003c/div>\u003cdiv>•\tHacerü'l-Esved Hakemliği: Kâbe tamir edilirken kutsal siyah taşın (Hacerü’l-Esved) yerine konulması konusunda kabileler anlaşamayınca, dürüstlüğüne güvendikleri için Hz. Muhammed’i (s.a.v.) hakem seçtiler.\u003c/div>\u003cdiv>•\tEvliliği: 25 yaşında Mekke’nin en saygın kadınlarından Hz. Hatice ile evlendi.\u003c/div>\u003cdiv>\u003cb>\u003cu>C. Hira Mağarası ve İlk Vahiy (610 Yılı)\u003c/u>\u003c/b>\u003c/div>\u003cdiv>•\tİnziva ve Tefekkür: Peygamberimiz 35 yaşından itibaren toplumdaki kötülüklerden uzaklaşmak için Nur Dağı’ndaki Hira Mağarası’na çekilmeye başladı. Burada halvet (yalnızlık), tefekkür (düşünme) ve Kâbe’yi seyrederek ibadet ederdi.\u003c/div>\u003cdiv>•\tİlk Vahiy: 610 yılı Ramazan ayında Cebrail (a.s.) Hira Mağarası’na gelerek ona \"Oku!\" (İkra) emrini verdi.\u003c/div>\u003cdiv>•\tAlak Suresi: Peygamberimizin \"Ben okuma bilmem\" demesi üzerine Cebrail onu kucaklayıp sıktı ve Alak Suresi’nin ilk 5 ayetini vahyetti. Böylece peygamberlik görevi başladı.\u003c/div>\u003cdiv>•\tHz. Hatice ve Varaka b. Nevfel: Vahiy heyecanıyla eve dönen Peygamberimiz eşi Hz. Hatice’ye \"Beni örtünüz\" dedi. Hz. Hatice onu teselli etti ve durumu tevrat ile incil'i bilen bilge akrabaları Varaka bin Nevfel’e danıştılar. Varaka, gelen meleğin Hz. Musa’ya gelen vahiy meleği olduğunu ve Hz. Muhammed’in beklenen son peygamber olduğunu müjdeledi.\u003c/div>\u003cdiv>\u003cbr>\u003c/div>"},"gorevler":[{"id":"g1795885235732","sn":1620,"baslik":"YAPILANDIRILMIŞ GRİD SORUSU","sorular":[{"t":"izgara","soru":"\u003c!--z-->Aşağıdaki kutucuklarda üniteyle ilgili kavram ve isimler numaralandırılmıştır. Soruların karşısına doğru kutucuk numarasını yazınız.","kolonlar":["Cahiliye","Muhammed’ül-Emin"],"satirlar":[{"ad":"İslam öncesinde Mekke’de kız çocuklarının gömüldüğü, adaletsizliğin hüküm sürdüğü döneme ne denir?","dogru":0},{"ad":"Mekkelilerin dürüstlüğü ve güvenilirliği sebebiyle Hz. Muhammed’e (s.a.v.) verdikleri unvan nedir?","dogru":1}]}]},{"id":"g1795892390996","sn":1635,"baslik":"BOŞLUK DOLDURMA","sorular":[{"t":"bosluk","metin":"\u003c!--z-->İslam öncesinde Mekke’de kız çocuklarının gömüldüğü, adaletsizliğin hüküm sürdüğü döneme ne denir? [[CAHİLİYE]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->Mekkelilerin dürüstlüğü ve güvenilirliği sebebiyle Hz. Muhammed’e (s.a.v.) verdikleri unvan nedir? [[MUHAMMEDÜL EMİN]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->Hz. Muhammed’in (s.a.v.) Mekke’deki kötülüklerden uzaklaşıp yalnız kalmak için sığındığı yer neresidir? [[HİRA MAĞARI]]","fazla":["SEVR MAĞARASI"]},{"t":"bosluk","metin":"\u003c!--z-->Vahiy getirmekle görevli olan ve Hira’da Peygamberimize ilk kez görünen melek kimdir? [[CEBRAİL]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->Kur’an-ı Kerim’in Alak Suresi’nde yer alan ilk emri nedir? [[İKRA (OKU)]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->Hz. Peygamber’e gelen ilk vahyin ardından ona gelenin peygamberlik müjdesi olduğunu söyleyen bilge kişi kimdir? [[VARAKA BİN NEVFEL]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->Kâbe’nin duvarında yer alan ve kabileler arası anlaşmazlıkta Peygamberimizin hakemliğiyle yerine koyduğu siyah taş hangisidir? [[HACERÜL ESVED]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->Peygamberimizin Hira’da kainatı, yaratılışı ve Yüce Allah’ın varlığını derinlemesine düşünme eylemine ne ad verilir? [[TEFEKKÜR]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->İnsanlığın uzun süre peygamberden mahrum kaldığı ve bir kurtarıcı beklediği duraklama dönemine ne ad verilir? [[FETRET DEVRİ]]","fazla":["LALE DEVRİ"]},{"t":"bosluk","metin":"\u003c!--z-->Hz. İbrahim’den gelen ve Cahiliye Dönemi’nde bile tek Allah inancını koruyan kişilerin inancına ne ad verilir? [[HANİFLİK]]","fazla":["MİKAİL"]}]},{"id":"g1795894234310","sn":1645,"baslik":"TARTIŞMA SORULARI","sorular":[{"t":"uzun","soru":"\u003c!--z-->\u003cu style=\"font-weight:bold;color:rgb(179, 64, 47)\">Tartışma Sorusu 1:\u003c/u>\u003cb> Peygamber Efendimiz Mekke toplumunda yaygın olan haksızlıklar ve putperestlik karşısında onlara uymak yerine Hira Mağarası’na çekilerek kendi iç dünyasında bir duruş sergilemiştir. Günümüz gençleri, akran çevrelerinde popüler olan ancak ahlaken yanlış kabul edilen davranışlar (örneğin dedikodu, siber zorbalık, kopya çekme) karşısında nasıl bir 'Hira duruşu' sergileyebilirler? \u003c/b>\u003cspan style=\"color:rgb(179, 64, 47)\">\u003cu>\u003cb>Tartışınız.\u003c/b>\u003c/u>\u003c/span>","ornek":"\u003c!--z-->Hira Mağarası, fiziksel bir mekân olmanın ötesinde ahlaki bir sığınak ve zihinsel bir duruştur. Cahiliye toplumunda herkes akıntıya kapılmışken Hz. Muhammed (s.a.v.) toplumun yanlışlarına ortak olmamış, yalnız kalma pahasına ilkesel bir duruş sergilemiştir. Günümüz gençleri için \"Hira duruşu\", akran baskısına karşı kendi ahlaki ilkelerini koruyabilme cesaretidir. Bir grup arkadaşı bir başkasıyla dalga geçerken veya siber zorbalık yaparken onlara katılmamak, gürültülü ve yanlış yönlendiren ortamlardan zihnen uzaklaşıp \"Bu yaptığımız doğru mu?\" diye sorgulayabilmek gençlerin günümüzdeki Hira tefekkürünü gösterir. Kendi değerlerine bağlı kalarak yanlışlara \"dur\" diyebilmek, gencin kendi karakterini inşa etmesini sağlar.","min":25,"resimler":[],"sutun":1},{"t":"uzun","soru":"\u003c!--z-->\u003cb>\u003cspan style=\"color:rgb(179, 64, 47)\">\u003cu>Tartışma Sorusu 2:\u003c/u>\u003c/span> 'Muhammed’ül-Emin' sıfatı Hz. Peygamber’e henüz vahiyle görevlendirilmeden, gençlik yıllarında verilmiştir. Bir toplumda bireylerin peygamberlik gibi olağanüstü bir görev öncesinde bile sadece 'güvenilir insan' olmaları neden hayati bir önem taşır?\u003cspan style=\"color:rgb(31, 95, 191)\">\u003cu> Arkadaşlık ve toplumsal ilişkiler açısından değerlendiriniz.\u003c/u>\u003c/span>\u003c/b>","ornek":"\u003c!--z-->Güven, insan ilişkilerinin ve toplumsal düzenin temel çimentosudur. Bir toplumda adalet ve sevgi ancak güven zemini üzerinde yükselebilir. Hz. Muhammed (s.a.v.), henüz peygamber olmadan önce dürüst ticareti, sözüne sadakati ve tarafsız adalet anlayışıyla toplumun her kesiminin takdirini kazanmıştı. İnsanlar en değerli eşyalarını ve en gizli sırlarını ona emanet edebiliyorlardı. Eğer bir toplumda güven kaybolursa, insanlar birbirine şüpheyle bakar, dostluklar yüzeyselleşir ve ticaret dürüstlüğünü yitirir. Gençlerin arkadaşlıklarında, okul ortamında ve dijital dünyada dürüstlükten ödün vermemeleri, toplumsal huzurun devam etmesi için en temel ahlaki yükümlülüktür. Güvenilir bir birey olmak, her türlü başarının ve saygınlığın ön koşuludur.","min":25,"resimler":[],"sutun":1}]}],"linkler":[{"ad":"İNFOGRAFİK RESİM","url":"https://notebooklm.link.google/Y5TrA7QDWmKj","acik":""},{"ad":"ÖZET VİDEO","url":"https://notebooklm.link.google/JxtxQL2CVwW7","acik":""},{"ad":"TEST","url":"https://notebooklm.link.google/wjHJZmJBgszv","acik":""},{"ad":"ZİHİN HARİTASI","url":"https://notebooklm.link.google/vfLp4wyZNAWG","acik":""}]};window.OGRENCI=true;</script>
+<script id="gomulu">window.GOMULU_DERS={"video":"https://www.youtube.com/watch?v=XYxO2UYEqD0&list=PL1NMKszIR_pQ8YpoI78e8-Tu5yjk1RRtY","giris":{"baslik":"İSLAMİYETİN DOĞDUĞU ÇEVRENİN DİNİ, SOSYAL VE EKONOMİK YAPISI","altBaslik":"","ogretmen":"MUAMMER BOZER","ders":"7. SINIF PEYGAMBERİMİZİN HAYATI","konu":"İSLAMİYETİN DOĞDUĞU ÇEVRENİN DİNİ, SOSYAL VE EKONOMİK YAPISI","metin":"\u003c!--z-->\u003cspan style=\"color:rgb(179, 64, 47)\">\u003cb>\u003cu>1. Bölüm: Ortaokul Defter Özeti (Sade ve Maddeli)\u003c/u>\u003c/b>\u003c/span>\u003cdiv>\u003cb>\u003cu>A. Vahiy Öncesi Mekke ve Cahiliye Dönemi\u003c/u>\u003c/b>\u003c/div>\u003cdiv>•\tCahiliye Dönemi: İslam öncesinde Mekke’de insanların haksızlık yaptığı, güçlülerin zayıfları ezdiği, köle pazarlarının kurulduğu ve kız çocuklarının diri diri toprağa gömüldüğü karanlık bir dönem yaşanıyordu.\u003c/div>\u003cdiv>•\tPutperestlik: İnsanlar Allah’a kulluk etmeyi unutmuş; Kâbe’nin içini ve çevresini 360 putla doldurmuşlardı.\u003c/div>\u003cdiv>•\tKâbe’nin Tarihi: Kâbe’nin ilk taşını Hz. Âdem koymuş, daha sonra Hz. İbrahim ve oğlu Hz. İsmail Kâbe’yi tamamlayarak insanlara doğru yolu gösterecek son bir peygamber gelmesi için Allah’a dua etmişlerdir.\u003c/div>\u003cdiv>\u003cb>\u003cu>B. Hz. Muhammed’in (s.a.v.) Doğumu ve Gençliği\u003c/u>\u003c/b>\u003c/div>\u003cdiv>•\tDoğumu: Peygamberimiz 20 Nisan 571 (12 Rebiülevvel) tarihinde Mekke’de doğdu. Doğumuyla dünyaya huzur ve bereket geldi.\u003c/div>\u003cdiv>•\tYetim ve Öksüz Kalması: Doğmadan önce babası Abdullah’ı kaybetti. Altı yaşında annesi Âmine’yi, ardından dedesi Abdülmuttalib’i kaybetti ve amcası Ebu Talip’in yanında büyüdü.\u003c/div>\u003cdiv>•\tMuhammed’ül-Emin (Güvenilir Muhammed): Yalan söylememesi, kimseyi incitmemesi ve adaletli olması nedeniyle Mekkeliler ona \"Muhammed’ül-Emin\" unvanını verdiler.\u003c/div>\u003cdiv>•\tHacerü'l-Esved Hakemliği: Kâbe tamir edilirken kutsal siyah taşın (Hacerü’l-Esved) yerine konulması konusunda kabileler anlaşamayınca, dürüstlüğüne güvendikleri için Hz. Muhammed’i (s.a.v.) hakem seçtiler.\u003c/div>\u003cdiv>•\tEvliliği: 25 yaşında Mekke’nin en saygın kadınlarından Hz. Hatice ile evlendi.\u003c/div>\u003cdiv>\u003cb>\u003cu>C. Hira Mağarası ve İlk Vahiy (610 Yılı)\u003c/u>\u003c/b>\u003c/div>\u003cdiv>•\tİnziva ve Tefekkür: Peygamberimiz 35 yaşından itibaren toplumdaki kötülüklerden uzaklaşmak için Nur Dağı’ndaki Hira Mağarası’na çekilmeye başladı. Burada halvet (yalnızlık), tefekkür (düşünme) ve Kâbe’yi seyrederek ibadet ederdi.\u003c/div>\u003cdiv>•\tİlk Vahiy: 610 yılı Ramazan ayında Cebrail (a.s.) Hira Mağarası’na gelerek ona \"Oku!\" (İkra) emrini verdi.\u003c/div>\u003cdiv>•\tAlak Suresi: Peygamberimizin \"Ben okuma bilmem\" demesi üzerine Cebrail onu kucaklayıp sıktı ve Alak Suresi’nin ilk 5 ayetini vahyetti. Böylece peygamberlik görevi başladı.\u003c/div>\u003cdiv>•\tHz. Hatice ve Varaka b. Nevfel: Vahiy heyecanıyla eve dönen Peygamberimiz eşi Hz. Hatice’ye \"Beni örtünüz\" dedi. Hz. Hatice onu teselli etti ve durumu tevrat ile incil'i bilen bilge akrabaları Varaka bin Nevfel’e danıştılar. Varaka, gelen meleğin Hz. Musa’ya gelen vahiy meleği olduğunu ve Hz. Muhammed’in beklenen son peygamber olduğunu müjdeledi.\u003c/div>\u003cdiv>\u003cbr>\u003c/div>"},"gorevler":[{"id":"g1795892390996","sn":1635,"baslik":"BOŞLUK DOLDURMA","sorular":[{"t":"bosluk","metin":"\u003c!--z-->İslam öncesinde Mekke’de kız çocuklarının gömüldüğü, adaletsizliğin hüküm sürdüğü döneme ne denir? [[CAHİLİYE]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->Mekkelilerin dürüstlüğü ve güvenilirliği sebebiyle Hz. Muhammed’e (s.a.v.) verdikleri unvan nedir? [[MUHAMMEDÜL EMİN]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->Hz. Muhammed’in (s.a.v.) Mekke’deki kötülüklerden uzaklaşıp yalnız kalmak için sığındığı yer neresidir? [[HİRA MAĞARI]]","fazla":["SEVR MAĞARASI"]},{"t":"bosluk","metin":"\u003c!--z-->Vahiy getirmekle görevli olan ve Hira’da Peygamberimize ilk kez görünen melek kimdir? [[CEBRAİL]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->Kur’an-ı Kerim’in Alak Suresi’nde yer alan ilk emri nedir? [[İKRA (OKU)]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->Hz. Peygamber’e gelen ilk vahyin ardından ona gelenin peygamberlik müjdesi olduğunu söyleyen bilge kişi kimdir? [[VARAKA BİN NEVFEL]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->Kâbe’nin duvarında yer alan ve kabileler arası anlaşmazlıkta Peygamberimizin hakemliğiyle yerine koyduğu siyah taş hangisidir? [[HACERÜL ESVED]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->Peygamberimizin Hira’da kainatı, yaratılışı ve Yüce Allah’ın varlığını derinlemesine düşünme eylemine ne ad verilir? [[TEFEKKÜR]]","fazla":[]},{"t":"bosluk","metin":"\u003c!--z-->İnsanlığın uzun süre peygamberden mahrum kaldığı ve bir kurtarıcı beklediği duraklama dönemine ne ad verilir? [[FETRET DEVRİ]]","fazla":["LALE DEVRİ"]},{"t":"bosluk","metin":"\u003c!--z-->Hz. İbrahim’den gelen ve Cahiliye Dönemi’nde bile tek Allah inancını koruyan kişilerin inancına ne ad verilir? [[HANİFLİK]]","fazla":["MİKAİL"]}]},{"id":"g1795894234310","sn":1645,"baslik":"TARTIŞMA SORULARI","sorular":[{"t":"uzun","soru":"\u003c!--z-->\u003cu style=\"font-weight:bold;color:rgb(179, 64, 47)\">Tartışma Sorusu 1:\u003c/u>\u003cb> Peygamber Efendimiz Mekke toplumunda yaygın olan haksızlıklar ve putperestlik karşısında onlara uymak yerine Hira Mağarası’na çekilerek kendi iç dünyasında bir duruş sergilemiştir. Günümüz gençleri, akran çevrelerinde popüler olan ancak ahlaken yanlış kabul edilen davranışlar (örneğin dedikodu, siber zorbalık, kopya çekme) karşısında nasıl bir 'Hira duruşu' sergileyebilirler? \u003c/b>\u003cspan style=\"color:rgb(179, 64, 47)\">\u003cu>\u003cb>Tartışınız.\u003c/b>\u003c/u>\u003c/span>","ornek":"\u003c!--z-->Hira Mağarası, fiziksel bir mekân olmanın ötesinde ahlaki bir sığınak ve zihinsel bir duruştur. Cahiliye toplumunda herkes akıntıya kapılmışken Hz. Muhammed (s.a.v.) toplumun yanlışlarına ortak olmamış, yalnız kalma pahasına ilkesel bir duruş sergilemiştir. Günümüz gençleri için \"Hira duruşu\", akran baskısına karşı kendi ahlaki ilkelerini koruyabilme cesaretidir. Bir grup arkadaşı bir başkasıyla dalga geçerken veya siber zorbalık yaparken onlara katılmamak, gürültülü ve yanlış yönlendiren ortamlardan zihnen uzaklaşıp \"Bu yaptığımız doğru mu?\" diye sorgulayabilmek gençlerin günümüzdeki Hira tefekkürünü gösterir. Kendi değerlerine bağlı kalarak yanlışlara \"dur\" diyebilmek, gencin kendi karakterini inşa etmesini sağlar.","min":25,"resimler":[],"sutun":1},{"t":"uzun","soru":"\u003c!--z-->\u003cb>\u003cspan style=\"color:rgb(179, 64, 47)\">\u003cu>Tartışma Sorusu 2:\u003c/u>\u003c/span> 'Muhammed’ül-Emin' sıfatı Hz. Peygamber’e henüz vahiyle görevlendirilmeden, gençlik yıllarında verilmiştir. Bir toplumda bireylerin peygamberlik gibi olağanüstü bir görev öncesinde bile sadece 'güvenilir insan' olmaları neden hayati bir önem taşır?\u003cspan style=\"color:rgb(31, 95, 191)\">\u003cu> Arkadaşlık ve toplumsal ilişkiler açısından değerlendiriniz.\u003c/u>\u003c/span>\u003c/b>","ornek":"\u003c!--z-->Güven, insan ilişkilerinin ve toplumsal düzenin temel çimentosudur. Bir toplumda adalet ve sevgi ancak güven zemini üzerinde yükselebilir. Hz. Muhammed (s.a.v.), henüz peygamber olmadan önce dürüst ticareti, sözüne sadakati ve tarafsız adalet anlayışıyla toplumun her kesiminin takdirini kazanmıştı. İnsanlar en değerli eşyalarını ve en gizli sırlarını ona emanet edebiliyorlardı. Eğer bir toplumda güven kaybolursa, insanlar birbirine şüpheyle bakar, dostluklar yüzeyselleşir ve ticaret dürüstlüğünü yitirir. Gençlerin arkadaşlıklarında, okul ortamında ve dijital dünyada dürüstlükten ödün vermemeleri, toplumsal huzurun devam etmesi için en temel ahlaki yükümlülüktür. Güvenilir bir birey olmak, her türlü başarının ve saygınlığın ön koşuludur.","min":25,"resimler":[],"sutun":1}]},{"id":"g1795945440434","sn":1620,"baslik":"YAPILANDIRILMIŞ GRİD SORULARI","sorular":[{"t":"ygrid","soru":"\u003c!--z-->Aşağıdaki kutucuklarda üniteyle ilgili kavram ve isimler numaralandırılmıştır. Soruların karşısına doğru kutucuk numarasını yazınız.","satirlar":[{"s":"İslam öncesinde Mekke'de kız çocuklarının gömüldüğü, adaletsizliğin hüküm sürdüğü döneme ne denir?","c":"CAHİLİYE"},{"s":"Mekkelilerin dürüstlüğü ve güvenilirliği sebebiyle Hz. Muhammed'e (s.a.v.) verdikleri unvan nedir?","c":"MUHAMMEÜDL EMİN"},{"s":"Hz. Muhammed'in (s.a.v.) Mekke'deki kötülüklerden uzaklaşıp yalnız kalmak için sığındığı yer neresidir?","c":"HİRA MAĞARASI"},{"s":"Vahiy getirmekle görevli olan ve Hira’da Peygamberimize ilk kez görünen melek kimdir?","c":"CEBRAİL"},{"s":"Kur'an-ı Kerim'in Alak Suresi'nde yer alan ilk emri nedir?","c":"İKRA (OKU)"},{"s":"Hz. Peygamber'e gelen ilk vahyin ardından ona gelenin peygamberlik müjdesi olduğunu söyleyen bilge kişi kimdir?","c":"VARAKA BİN NEVFEL"},{"s":"Kâbe'nin duvarında yer alan ve kabileler arası anlaşmazlıkta Peygamberimizin hakemliğiyle yerine koyduğu siyah taş hangisidir?","c":"HACERÜL ESVED"},{"s":"Peygamberimizin Hira'da kainatı, yaratılışı ve Yüce Allah'ın varlığını derinlemesine düşünme eylemine ne ad verilir?","c":"TEFEKKÜR"},{"s":"İnsanlığın uzun süre peygamberden mahrum kaldığı ve bir kurtarıcı beklediği duraklama dönemine ne ad verilir?","c":"FETRET DEVRİ"},{"s":"Hz. İbrahim'den gelen ve Cahiliye Dönemi'nde bile tek Allah inancını koruyan kişilerin inancına ne ad verilir?","c":"HANİFLİK"}]}]}],"linkler":[{"ad":"İNFOGRAFİK RESİM","url":"https://notebooklm.link.google/CLB5FQ210O9C","acik":"Konuyu görsel olarak hafızamızda daha iyi kalması amacıyla İNFOGRAFİK oluşturulmuştur."},{"ad":"ÖZET VİDEO","url":"https://notebooklm.link.google/JxtxQL2CVwW7","acik":"Peygamberimizin gönderildiği dönemdeki dini, sosyal ve ekonomik ve ahlaki durumu anlatan bir yapay zeka videosu."},{"ad":"TEST","url":"https://notebooklm.link.google/wjHJZmJBgszv","acik":"Peygamberimizin hayatının farklı yönlerde de değerlendirilmesi için interaktif test oluşturulmuştur."},{"ad":"ZİHİN HARİTASI","url":"https://notebooklm.link.google/vfLp4wyZNAWG","acik":"Peygamberimizin haytanı ifade eden kavramları daha iyi anlatmamızı sağlayan zihin haritası oluşturulmuştur."},{"ad":"SLAYT GÖSTERİSİ - SUNUM","url":"https://notebooklm.link.google/Q3BvYzWBPL0i","acik":"Peygamberimizin hayatını farklı perspektiften bakmamızı sağlayan bir sunum eklenmiştir."}]};window.OGRENCI=true;</script>
 <script>
 /* Sayfanın temiz kaynağı (öğrenci dosyası üretirken kullanılır) */
 const KAYNAK = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
@@ -1296,8 +1315,8 @@ function btn(metin, cls, fn){ const b = document.createElement("button"); b.clas
 
 /* ---- Görev formu ve soru kartları ---- */
 let duzenlenenId = null, kartSayac = 0;
-const TUR_AD = { bosluk:"Boşluk doldurma", test:"Çoktan seçmeli test", dy:"Doğru / Yanlış", kisa:"Kısa cevap", uzun:"Uzun cevap", sirala:"Sıralama", izgara:"Izgara (tablo)" };
-const TUR_IKON = { bosluk:"🧩", test:"🔘", dy:"⚖️", kisa:"✏️", uzun:"📝", sirala:"🔢", izgara:"🗂️" };
+const TUR_AD = { bosluk:"Boşluk doldurma", test:"Çoktan seçmeli test", dy:"Doğru / Yanlış", kisa:"Kısa cevap", uzun:"Uzun cevap", sirala:"Sıralama", izgara:"Izgara (tablo)", ygrid:"Yapılandırılmış grid" };
+const TUR_IKON = { bosluk:"🧩", test:"🔘", dy:"⚖️", kisa:"✏️", uzun:"📝", sirala:"🔢", izgara:"🗂️", ygrid:"🧮" };
 
 function formuAc(g){
   duzenlenenId = g ? g.id : null;
@@ -1476,6 +1495,37 @@ function kartEkle(tur, v){
       const maddeler = [...liste.querySelectorAll("input")].map(x=>x.value.trim()).filter(Boolean);
       if(maddeler.length < 2) throw "Sıralama sorusunda en az iki madde yazın.";
       return { t:"sirala", soru: m.html(), maddeler };
+    };
+  }
+  else if(tur === "ygrid"){
+    const m = zenginAlani("Yönerge (isteğe bağlı)", v.soru, "Örn: Soruların cevaplarını kelime havuzundan bulup kutucuğa numarasını yazın.", 2);
+    const bas = document.createElement("div"); bas.className = "yg-ed-satir yg-ed-bas";
+    ["", "Soru", "Cevap (kelime havuzuna girer)", ""].forEach(t=>{ const x = document.createElement("span"); x.textContent = t; bas.append(x); });
+    const liste = document.createElement("div"); liste.className = "yg-ed";
+    const numaralari = ()=> [...liste.children].forEach((sat,i)=>{ sat.querySelector(".yg-no").textContent = "Kutucuk " + (i+1); });
+    const satirEkle = (so, ce)=>{
+      const sat = document.createElement("div"); sat.className = "yg-ed-satir";
+      const no = document.createElement("span"); no.className = "yg-no";
+      const sa = document.createElement("textarea"); sa.className = "yg-s"; sa.rows = 2; sa.value = so || ""; sa.placeholder = "Soru metni";
+      const ci = document.createElement("input"); ci.type = "text"; ci.className = "yg-c"; ci.value = ce || ""; ci.placeholder = "Bu sorunun cevabı";
+      const sil = btn("✕", "btn tehlike kucuk", ()=>{ if(liste.children.length > 2){ sat.remove(); numaralari(); } });
+      sil.setAttribute("aria-label", "Satırı sil");
+      sat.append(no, sa, ci, sil); liste.append(sat); numaralari();
+    };
+    (v.satirlar && v.satirlar.length ? v.satirlar : Array.from({length:10}, ()=>({s:"", c:""}))).forEach(x=> satirEkle(x.s, x.c));
+    const ekle = btn("+ Satır ekle", "btn ikincil kucuk", ()=>{ if(liste.children.length < 20) satirEkle("", ""); });
+    ekle.style.marginTop = "6px";
+    kart.append(m.l, ipucuYap("Her satıra bir soru ve cevabı yazın (varsayılan 10 satır, en fazla 20). Cevaplar öğrenciye numaralı, karışık bir kelime havuzu olarak gösterilir; öğrenci her sorunun cevabının numarasını kutucuğa yazar."), bas, liste, ekle);
+    kart._oku = ()=>{
+      const satirlar = [];
+      for(const sat of liste.children){
+        const so = sat.querySelector(".yg-s").value.trim(), ce = sat.querySelector(".yg-c").value.trim();
+        if(!so && !ce) continue;
+        if(!so || !ce) throw "Yapılandırılmış gridde her satırın hem sorusu hem cevabı yazılmalı.";
+        satirlar.push({ s: so, c: ce });
+      }
+      if(satirlar.length < 2) throw "Yapılandırılmış gridde en az iki satır yazın.";
+      return { t:"ygrid", soru: m.html(), satirlar };
     };
   }
   else if(tur === "izgara"){
@@ -1700,6 +1750,28 @@ function belgeHtml(cevapli, word, ogr){
         }
         const ornek = ornekVar ? zengin(q.ornek) : "<i>Açık uçlu soru (en az 25 kelime)</i>";
         anahtar += "<div><b>" + n + ".</b> " + ornek + "</div>";
+      }else if(q.t === "ygrid"){
+        const sira = ygSira(q), dn = q.satirlar.map((_,r)=> sira.indexOf(r) + 1);
+        let t = '<table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;width:100%;margin:4pt 0 6pt"><tr><th align="left">Soru</th><th style="width:80pt">Kutucuk</th></tr>';
+        q.satirlar.forEach((sr, r)=>{
+          let ic = "&nbsp;";
+          if(par){
+            const yy = yl.filter(x=> x.p === r).map(x=> esc(x.t));
+            ic = (yy.length ? kk(yy.join(", ")) + " → " : "") + mm(esc(par[r] || ""));
+          }else if(cevapli){ ic = mm(dn[r]); }
+          t += "<tr><td>" + (r + 1) + ". " + esc(sr.s) + '</td><td align="center">' + ic + "</td></tr>";
+        });
+        t += "</table>";
+        let h = '<table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;width:100%;margin:2pt 0 8pt"><tr>';
+        const tam = Math.ceil(sira.length / 5) * 5;
+        for(let j = 0; j < tam; j++){
+          if(j && j % 5 === 0) h += "</tr><tr>";
+          h += '<td style="width:20%">' + (j < sira.length ? "<b>" + (j + 1) + ".</b> " + esc(q.satirlar[sira[j]].c) : "&nbsp;") + "</td>";
+        }
+        h += "</tr></table>";
+        const yon = duzMetin(q.soru || "").trim() ? soruBas(n, q.soru) : '<div class="soru"><b>' + n + ".</b> Cevapları kelime havuzundan bulup kutucuğa numarasını yazın.</div>";
+        govde += yon + t + '<p class="not" style="margin-left:0"><b>Kelime havuzu:</b></p>' + h;
+        anahtar += "<p><b>" + n + ".</b> " + q.satirlar.map((sr, r)=> (r + 1) + " → " + dn[r] + ") " + esc(sr.c)).join("<br>") + "</p>";
       }else if(q.t === "sirala"){
         const d = q.maddeler.slice(); const kar = d.length > 1 ? d.slice(1).concat(d[0]) : d;
         govde += soruBas(n, q.soru) + '<p class="not">(Maddelerin başındaki parantezlere doğru sıra numarasını yazın.)</p>';
@@ -2029,11 +2101,13 @@ function gorevAc(g, onizlemeMi){
     else if(q.t === "uzun") kutular.push(uzunCiz(q,i));
     else if(q.t === "sirala") kutular.push(siralaCiz(q,i));
     else if(q.t === "izgara") kutular.push(izgaraCiz(q,i));
+    else if(q.t === "ygrid") kutular.push(ygridCiz(q,i));
   });
   const bosluklu = g.sorular.some(q=>q.t==="bosluk");
   havuz.hidden = !bosluklu;
   const ipuclari = [];
   if(bosluklu) ipuclari.push("Alttaki kelimeleri basılı tutup boşluklara sürükleyin (dokunarak da yerleştirebilirsiniz: önce kelimeye, sonra boşluğa).");
+  if(g.sorular.some(q=>q.t==="ygrid")) ipuclari.push("Yapılandırılmış grid sorularında cevabı kelime havuzundan bulup, numarasını ilgili kutucuğa yazın.");
   if(g.sorular.some(q=>q.t==="sirala")) ipuclari.push("Sıralama sorularında maddeleri ⠿ simgesinden sürükleyin ya da ▲ ▼ düğmelerini kullanın.");
   if(!ipuclari.length) ipuclari.push("Soruları cevaplayıp Kontrol et düğmesine basın.");
   $("yonerge").textContent = ipuclari.join(" ");
@@ -2325,6 +2399,64 @@ function izgaraCiz(q, i){
   };
 }
 
+/* Yapılandırılmış grid: sorular + numaralı karışık kelime havuzu; öğrenci kutucuğa cevabın numarasını yazar */
+function ygSira(q){
+  const n = q.satirlar.length;
+  let h = 2166136261;
+  const t = q.satirlar.map(x=> x.s + "\u0001" + x.c).join("|");
+  for(let k = 0; k < t.length; k++){ h ^= t.charCodeAt(k); h = Math.imul(h, 16777619) >>> 0; }
+  const rnd = ()=>{ h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; };
+  const a = Array.from({length:n}, (_,k)=>k);
+  for(let k = n - 1; k > 0; k--){ const j = Math.floor(rnd() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; }
+  for(let tur = 0; tur < 6 && n > 1 && a.some((x,k)=> x === k); tur++){
+    for(let k = 0; k < n; k++) if(a[k] === k){ const j = (k + 1) % n; [a[k], a[j]] = [a[j], a[k]]; }
+  }
+  if(n > 1 && a.some((x,k)=> x === k)) return a.map((_,k)=> (k + 1) % n);
+  return a;
+}
+function ygridCiz(q, i){
+  const kart = kartOlustur("ygrid");
+  if(duzMetin(q.soru || "").trim()) kart.append(soruMetni(q.soru));
+  const n = q.satirlar.length, sira = ygSira(q);
+  const dogruNo = q.satirlar.map((_,r)=> sira.indexOf(r) + 1);
+  const liste = document.createElement("div"); liste.className = "yg-liste";
+  const satirlar = [];
+  q.satirlar.forEach((sr, r)=>{
+    const sat = document.createElement("div"); sat.className = "yg-satir";
+    const so = document.createElement("div"); so.className = "yg-soru"; so.textContent = (r + 1) + ". " + sr.s;
+    const inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "numeric"; inp.maxLength = 2; inp.className = "yg-kutu";
+    inp.placeholder = "Kutucuk " + (r + 1); inp.setAttribute("aria-label", (r + 1) + ". sorunun cevap numarası");
+    sat.append(so, inp); liste.append(sat); satirlar.push({ sat, inp, kilit:false });
+  });
+  const hb = document.createElement("div"); hb.className = "yg-havuz-baslik"; hb.textContent = "Kelime havuzu";
+  const havuz = document.createElement("div"); havuz.className = "yg-havuz";
+  sira.forEach((r, j)=>{
+    const o = document.createElement("div"); o.className = "yg-oge";
+    const b = document.createElement("b"); b.textContent = (j + 1) + ".";
+    o.append(b, document.createTextNode(" " + q.satirlar[r].c)); havuz.append(o);
+  });
+  kart.append(liste, hb, havuz); sorularEl.append(kart);
+  return {
+    birim: n,
+    kontrol(){
+      let dogru = 0, yanlis = 0, eksik = 0;
+      satirlar.forEach((s, r)=>{
+        if(s.kilit){ dogru++; return; }
+        const v = s.inp.value.trim();
+        if(!v){ eksik++; titret(s.sat); return; }
+        if(Number(v) === dogruNo[r]){
+          s.kilit = true; s.inp.readOnly = true; s.sat.classList.add("dogru"); dogru++;
+        }else{
+          hataEkle(i + "-" + r); yanlis++; s.sat.classList.add("yanlis");
+          setTimeout(()=>{ s.sat.classList.remove("yanlis"); s.inp.value = ""; }, 900);
+        }
+      });
+      if(dogru === n) kart.classList.add("kilitli");
+      return {dogru, yanlis, eksik};
+    }
+  };
+}
+
 /* Sürükle-bırak (fare ve dokunmatik) */
 function surukle(c){
   let bas = null, hayalet = null;
@@ -2416,6 +2548,7 @@ function parcalariAl(g){
       }
       if(q.t === "kisa"){ const x = k.querySelector("input.kisa-input"); return [x ? x.value.trim() : ""]; }
       if(q.t === "uzun"){ const x = k.querySelector("textarea"); return [x ? x.value.trim() : ""]; }
+      if(q.t === "ygrid") return [...k.querySelectorAll("input.yg-kutu")].map(x=> x.value.trim());
       if(q.t === "sirala") return [[...k.querySelectorAll(".sira-yazi")].map(e=> e.textContent).join("\u0001")];
       if(q.t === "izgara") return [...k.querySelectorAll("tbody tr")].map((tr,r)=>{
         const j = [...tr.querySelectorAll("input[type=radio]")].findIndex(x=>x.checked);
